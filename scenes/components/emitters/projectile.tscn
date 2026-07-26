@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bq84ok1u0twi6"]
+
+[ext_resource type="Script" uid="uid://p554hapv25b8" path="res://scenes/components/emitters/projectile.gd" id="1_mkdn6"]
+
+[node name="Projectile" type="CharacterBody2D" unique_id=1273675783]
+script = ExtResource("1_mkdn6")

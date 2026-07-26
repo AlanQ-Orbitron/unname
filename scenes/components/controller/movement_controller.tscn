@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dhrnk1wvi7fkc"]
+
+[ext_resource type="Script" uid="uid://cuk83fd8p8a7b" path="res://scenes/components/controller/movement_controller.gd" id="1_lwsys"]
+
+[node name="MovementController" type="Node" unique_id=2080706768]
+script = ExtResource("1_lwsys")
+
+[node name="DashCooldown" type="Timer" parent="." unique_id=318371390]
+wait_time = 4.0
+one_shot = true
+
+[node name="DashActive" type="Timer" parent="." unique_id=706132070]
+one_shot = true
+
+[connection signal="timeout" from="DashActive" to="." method="_on_dash_active_timeout"]

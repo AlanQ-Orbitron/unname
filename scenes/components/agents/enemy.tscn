@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bdfghrqqgogui"]
+
+[ext_resource type="Script" uid="uid://dk5ap74f7jtws" path="res://scenes/components/agents/enemy.gd" id="1_lkxmp"]
+[ext_resource type="Script" uid="uid://l87sqbuk1huh" path="res://scenes/components/emitters/emitter.gd" id="2_q1u50"]
+[ext_resource type="Script" uid="uid://bnjqknnvu40i" path="res://data/template/projectile_stats.gd" id="2_uda20"]
+[ext_resource type="Script" uid="uid://de1pl2p0mgv0k" path="res://data/template/agent_stats.gd" id="2_xgtkr"]
+[ext_resource type="Script" uid="uid://dw7trn5y78u4u" path="res://scenes/components/emitters/bullet.gd" id="3_rpgaa"]
+[ext_resource type="PackedScene" uid="uid://b2vjbsyql622d" path="res://scenes/components/point_value/hitbox.tscn" id="4_xgtkr"]
+[ext_resource type="Script" uid="uid://mgkr38su8agj" path="res://scenes/components/emitters/reflector.gd" id="5_ov1g5"]
+[ext_resource type="Script" uid="uid://cv4g0y0xjml6w" path="res://scenes/components/point_value/health.gd" id="8_60wdu"]
+[ext_resource type="Script" uid="uid://0um7s7oav23s" path="res://scenes/components/agents/hurtbox.gd" id="9_e3ou6"]
+
+[sub_resource type="Resource" id="Resource_et6kf"]
+script = ExtResource("2_uda20")
+speed = 300.0
+damage = 1.0
+metadata/_custom_type_script = "uid://bnjqknnvu40i"
+
+[sub_resource type="Resource" id="Resource_uda20"]
+script = ExtResource("2_xgtkr")
+maxHealth = 5.0
+health = 5.0
+metadata/_custom_type_script = "uid://de1pl2p0mgv0k"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c4a7r"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jo2o2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o4kd6"]
+radius = 0.01
+
+[sub_resource type="PackedScene" id="PackedScene_et6kf"]
+_bundled = {
+"conn_count": 1,
+"conns": PackedInt32Array(1, 0, 17, 16, 2, 0, 0),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("Bullet", "collision_layer", "collision_mask", "script", "collider", "damage", "CharacterBody2D", "Hitbox", "CollisionShape2D", "shape", "Collider", "target_position", "ShapeCast2D", "Null", "visible", "disabled", "_on_hitbox_body_entered", "body_entered"),
+"node_count": 5,
+"node_ids": PackedInt32Array(549698576, 18211634, 1915175118, 1428692418, 1783387343),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 6, 0, -1, 5, 1, 0, 2, 0, 3, 1, 1073741828, 2, 5, 3, 0, 0, 0, 2147483647, 7, 4, 1, 2, 5, 0, 1, 0, 8, 8, -1, 1, 9, 6, 0, 0, 0, 12, 10, -1, 4, 9, 7, 11, 8, 2, 9, 3, 10, 0, 0, 0, 8, 13, -1, 3, 14, 11, 9, 12, 15, 13, 0),
+"variants": [0, ExtResource("3_rpgaa"), NodePath("Collider"), 1.0, ExtResource("4_xgtkr"), 2, SubResource("CircleShape2D_c4a7r"), SubResource("CircleShape2D_jo2o2"), Vector2(0, 0), 5, ExtResource("5_ov1g5"), false, SubResource("CircleShape2D_o4kd6"), true],
+"version": 3
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1ogs"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7a5i"]
+size = Vector2(32, 32)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1486908944 node_paths=PackedStringArray("emitter", "collisionBox", "health", "hurtbox")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_lkxmp")
+emitter = NodePath("Emitter")
+BulletStats = SubResource("Resource_et6kf")
+stats = SubResource("Resource_uda20")
+collisionBox = NodePath("CollisionBox")
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+
+[node name="Emitter" type="Node2D" parent="." unique_id=1323684338]
+script = ExtResource("2_q1u50")
+projectile = SubResource("PackedScene_et6kf")
+metadata/_custom_type_script = "uid://l87sqbuk1huh"
+
+[node name="Health" type="Node" parent="." unique_id=609054140]
+script = ExtResource("8_60wdu")
+maxValue = 3.0
+metadata/_custom_type_script = "uid://cv4g0y0xjml6w"
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1881162709]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_e3ou6")
+isForeign = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=599199403]
+shape = SubResource("RectangleShape2D_f1ogs")
+
+[node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=1131215973]
+shape = SubResource("RectangleShape2D_x7a5i")
+
+[node name="Timer" type="Timer" parent="." unique_id=1041866542]
+wait_time = 3.0
+autostart = true
+
+[connection signal="reachedZero" from="Health" to="." method="_on_health_reached_zero"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

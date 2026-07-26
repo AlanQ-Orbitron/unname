@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqcksennofnpr"]
+
+[ext_resource type="Script" uid="uid://l87sqbuk1huh" path="res://scenes/components/emitters/emitter.gd" id="1_yogjv"]
+
+[node name="emitter" type="Node2D" unique_id=901842290]
+script = ExtResource("1_yogjv")

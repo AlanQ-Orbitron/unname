@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bixuett85pl31"]
+
+[ext_resource type="Script" uid="uid://b8fgi5rolc58a" path="res://scenes/components/agents/deflector.gd" id="1_0wlej"]
+
+[node name="Deflector" type="StaticBody2D" unique_id=1630889993 node_paths=PackedStringArray("activeTimer", "cooldownTimer")]
+visible = false
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_0wlej")
+activeTimer = NodePath("ActiveTimer")
+cooldownTimer = NodePath("CooldownTimer")
+
+[node name="ActiveTimer" type="Timer" parent="." unique_id=103707065]
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=1029262217]
+one_shot = true
+
+[connection signal="timeout" from="ActiveTimer" to="." method="_on_active_timer_timeout"]

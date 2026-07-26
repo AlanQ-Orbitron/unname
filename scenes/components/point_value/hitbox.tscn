@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b2vjbsyql622d"]
+
+[ext_resource type="Script" uid="uid://cfqt2d5yqvxco" path="res://scenes/components/point_value/hitbox.gd" id="1_7tm8h"]
+
+[node name="Hitbox" type="Area2D" unique_id=18211634]
+collision_layer = 2
+script = ExtResource("1_7tm8h")

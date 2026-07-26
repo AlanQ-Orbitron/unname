@@ -18,7 +18,7 @@ func damage(amount: float) -> void:
 		reachedMax.emit()
 	if !canUnderflow && totalValue < 0:
 		totalValue = 0
-		reachedMax.emit()
+		reachedZero.emit()
 
 func heal(amount: float) -> void:
 	damage(-amount)

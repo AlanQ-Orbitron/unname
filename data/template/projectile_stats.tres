@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://j5sl5glbb2gd"]
+
+[ext_resource type="Script" uid="uid://bnjqknnvu40i" path="res://data/template/projectile_stats.gd" id="1_dghs5"]
+
+[resource]
+script = ExtResource("1_dghs5")

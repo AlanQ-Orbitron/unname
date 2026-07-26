@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dmdjquic81eda"]
+
+[ext_resource type="Script" uid="uid://dw7trn5y78u4u" path="res://scenes/components/emitters/bullet.gd" id="1_ft5gl"]
+[ext_resource type="PackedScene" uid="uid://b2vjbsyql622d" path="res://scenes/components/point_value/hitbox.tscn" id="2_c4a7r"]
+[ext_resource type="Script" uid="uid://mgkr38su8agj" path="res://scenes/components/emitters/reflector.gd" id="3_dbcyj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c4a7r"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jo2o2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o4kd6"]
+radius = 0.01
+
+[node name="Bullet" type="CharacterBody2D" unique_id=549698576 node_paths=PackedStringArray("collider")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_ft5gl")
+collider = NodePath("Collider")
+damage = 1.0
+
+[node name="Hitbox" parent="." unique_id=18211634 instance=ExtResource("2_c4a7r")]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1915175118]
+shape = SubResource("CircleShape2D_c4a7r")
+
+[node name="Collider" type="ShapeCast2D" parent="." unique_id=1428692418]
+shape = SubResource("CircleShape2D_jo2o2")
+target_position = Vector2(0, 0)
+collision_mask = 5
+script = ExtResource("3_dbcyj")
+
+[node name="Null" type="CollisionShape2D" parent="." unique_id=1783387343]
+visible = false
+shape = SubResource("CircleShape2D_o4kd6")
+disabled = true
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
