@@ -21,9 +21,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	direction = Input.get_vector("Left","Right","Fowards","Backwards")
-	
 	nodeParent.velocity = direction * (speed + dashValue)
-	
 	nodeParent.move_and_slide()
 	
 func _on_dash_active_timeout() -> void:

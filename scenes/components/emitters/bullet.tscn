@@ -3,37 +3,65 @@
 [ext_resource type="Script" uid="uid://dw7trn5y78u4u" path="res://scenes/components/emitters/bullet.gd" id="1_ft5gl"]
 [ext_resource type="PackedScene" uid="uid://b2vjbsyql622d" path="res://scenes/components/point_value/hitbox.tscn" id="2_c4a7r"]
 [ext_resource type="Script" uid="uid://mgkr38su8agj" path="res://scenes/components/emitters/reflector.gd" id="3_dbcyj"]
+[ext_resource type="Texture2D" uid="uid://btixkc5srdwaf" path="res://assets/bullet.png" id="4_3rmnh"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_c4a7r"]
-radius = 5.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_3rmnh"]
+radius = 4.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_jo2o2"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_et0fm"]
+radius = 4.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o4kd6"]
 radius = 0.01
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rmnh"]
+atlas = ExtResource("4_3rmnh")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et0fm"]
+atlas = ExtResource("4_3rmnh")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jo2o2"]
+animations = [{
+"frames": [{
+"duration": 0.01,
+"texture": SubResource("AtlasTexture_3rmnh")
+}, {
+"duration": 0.01,
+"texture": SubResource("AtlasTexture_et0fm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Bullet" type="CharacterBody2D" unique_id=549698576 node_paths=PackedStringArray("collider")]
+z_index = 5
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_ft5gl")
 collider = NodePath("Collider")
-damage = 1.0
 
 [node name="Hitbox" parent="." unique_id=18211634 instance=ExtResource("2_c4a7r")]
-collision_mask = 2
+collision_mask = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1915175118]
-shape = SubResource("CircleShape2D_c4a7r")
+shape = SubResource("CircleShape2D_3rmnh")
 
 [node name="Collider" type="ShapeCast2D" parent="." unique_id=1428692418]
-shape = SubResource("CircleShape2D_jo2o2")
+shape = SubResource("CircleShape2D_et0fm")
 target_position = Vector2(0, 0)
-collision_mask = 5
+collision_mask = 17
 script = ExtResource("3_dbcyj")
 
 [node name="Null" type="CollisionShape2D" parent="." unique_id=1783387343]
 visible = false
 shape = SubResource("CircleShape2D_o4kd6")
 disabled = true
+
+[node name="Texture" type="AnimatedSprite2D" parent="." unique_id=1457602102]
+sprite_frames = SubResource("SpriteFrames_jo2o2")
+frame = 1
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

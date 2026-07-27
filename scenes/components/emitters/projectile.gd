@@ -9,7 +9,7 @@ var lifespan: float
 var damage: float
 var direction: Vector2 = Vector2.RIGHT
 
-func _init(stats: ProjectileStats = null, direction: Vector2 = Vector2.RIGHT) -> void:
+func setup(stats: ProjectileStats = null, direction: Vector2 = Vector2.RIGHT) -> void:
 	self.stats = stats
 	self.direction = direction
 
