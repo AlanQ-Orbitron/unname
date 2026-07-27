@@ -7,6 +7,5 @@ extends Agent
 func _on_timer_timeout() -> void:
 	emitter.emit(Global.player, BulletStats)
 
-
 func _on_health_reached_zero() -> void:
 	queue_free()

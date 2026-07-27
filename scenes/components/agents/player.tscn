@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dhrnk1wvi7fkc" path="res://scenes/components/controller/movement_controller.tscn" id="2_dginq"]
 [ext_resource type="Script" uid="uid://de1pl2p0mgv0k" path="res://data/template/agent_stats.gd" id="2_dj7av"]
 [ext_resource type="Script" uid="uid://cv4g0y0xjml6w" path="res://scenes/components/point_value/health.gd" id="4_sv028"]
-[ext_resource type="Script" uid="uid://0um7s7oav23s" path="res://scenes/components/agents/hurtbox.gd" id="5_j481o"]
+[ext_resource type="PackedScene" uid="uid://b68hytdy8n0nc" path="res://scenes/components/point_value/hurtbox.tscn" id="5_jot3g"]
 [ext_resource type="PackedScene" uid="uid://bixuett85pl31" path="res://scenes/components/deflector.tscn" id="6_jot3g"]
 
 [sub_resource type="Resource" id="Resource_dginq"]
@@ -16,11 +16,14 @@ metadata/_custom_type_script = "uid://de1pl2p0mgv0k"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sv028"]
 size = Vector2(32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jo2o2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jot3g"]
 size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nasnq"]
-size = Vector2(36, 36)
+size = Vector2(6, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4kd6"]
+size = Vector2(7, 30)
 
 [node name="Player" type="CharacterBody2D" unique_id=1863851913 node_paths=PackedStringArray("collisionBox", "health", "hurtbox", "movementController")]
 collision_layer = 2
@@ -47,22 +50,23 @@ shape = SubResource("RectangleShape2D_sv028")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=878554757]
 zoom = Vector2(1.4, 1.4)
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=16219426]
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_j481o")
+[node name="Hurtbox" parent="." unique_id=1200283534 instance=ExtResource("5_jot3g")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=365433162]
-shape = SubResource("RectangleShape2D_jo2o2")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=853690723]
+shape = SubResource("RectangleShape2D_jot3g")
 
-[node name="Deflector" parent="." unique_id=1630889993 node_paths=PackedStringArray("collisionShape2D") instance=ExtResource("6_jot3g")]
+[node name="Deflector" parent="." unique_id=1630889993 node_paths=PackedStringArray("collisionShape2D", "collisionShape2D2") instance=ExtResource("6_jot3g")]
 visible = true
 activeTime = 1.0
 cooldownTime = 0.5
 collisionShape2D = NodePath("CollisionShape2D")
+collisionShape2D2 = NodePath("CollisionShape2D2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Deflector" unique_id=1183514095]
 shape = SubResource("RectangleShape2D_nasnq")
 disabled = true
 
-[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Deflector" unique_id=1548396279]
+position = Vector2(-6.5, 0)
+shape = SubResource("RectangleShape2D_o4kd6")
+disabled = true

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b68hytdy8n0nc"]
+
+[ext_resource type="Script" uid="uid://0um7s7oav23s" path="res://scenes/components/agents/hurtbox.gd" id="1_x367n"]
+
+[node name="Hurtbox" type="Area2D" unique_id=1200283534]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_x367n")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

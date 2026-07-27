@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cb1a585iadbj0" path="res://scenes/components/agents/player.tscn" id="2_iuonh"]
 [ext_resource type="PackedScene" uid="uid://dibjp782urqs0" path="res://scenes/main/global.tscn" id="3_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://bdfghrqqgogui" path="res://scenes/components/agents/enemy.tscn" id="3_l3cfh"]
+[ext_resource type="Script" uid="uid://cjovibindm5ui" path="res://hit_stop_manager.gd" id="4_l3cfh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jo2o2"]
 normal = Vector2(-1, 0)
@@ -22,26 +23,27 @@ normal = Vector2(0, 1)
 [node name="Area2D" type="StaticBody2D" parent="bounding" unique_id=630925942]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bounding/Area2D" unique_id=1920108447]
-position = Vector2(400, 0)
+position = Vector2(1000, 0)
 shape = SubResource("WorldBoundaryShape2D_jo2o2")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="bounding/Area2D" unique_id=693130831]
-position = Vector2(0, 400)
+position = Vector2(0, 1000)
 shape = SubResource("WorldBoundaryShape2D_o4kd6")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="bounding/Area2D" unique_id=958960389]
-position = Vector2(-400, 0)
+position = Vector2(-1000, 0)
 shape = SubResource("WorldBoundaryShape2D_85ybf")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="bounding/Area2D" unique_id=862754366]
-position = Vector2(0, -400)
+position = Vector2(0, -1000)
 shape = SubResource("WorldBoundaryShape2D_t8def")
-
-[node name="Player" parent="." unique_id=1863851913 instance=ExtResource("2_iuonh")]
-unique_name_in_owner = true
-position = Vector2(2, 62)
 
 [node name="Global" parent="." unique_id=682096878 instance=ExtResource("3_k2fmo")]
 
 [node name="Enemy" parent="." unique_id=1486908944 instance=ExtResource("3_l3cfh")]
 position = Vector2(-118, -42)
+
+[node name="HitStopManager" type="Node" parent="." unique_id=667584404]
+script = ExtResource("4_l3cfh")
+
+[node name="Player" parent="." unique_id=1863851913 instance=ExtResource("2_iuonh")]

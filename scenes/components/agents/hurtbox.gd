@@ -9,7 +9,7 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	if area.parentNode != null:
 		if area.parentNode.isForeign != isForeign:
-			emit_signal("damage", area.parentNode.damage)
+			damage.emit(area.parentNode.damage)
 			area.parentNode.queue_free()
 	else:
 		printerr("Null Hitbox Parent")
